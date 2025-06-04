@@ -1,0 +1,120 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Satisfaction{% endblock %}
+
+{% block body %}
+    {# <style> #}
+    {#    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; } #}
+    {#    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; } #}
+    {# </style> #}
+
+    {# <div class="example-wrapper"> #}
+    {#    <h1>Hello {{ controller_name }}! ✅</h1> #}
+
+    {#    This friendly message is coming from: #}
+    {#    <ul> #}
+    {#        <li>Your controller at <code>C:/Users/Dell/Desktop/Projets/satisfaction/src/Controller/HomeController.php</code></li> #}
+    {#        <li>Your template at <code>C:/Users/Dell/Desktop/Projets/satisfaction/templates/home/homepage.html.twig</code></li> #}
+    {#    </ul> #}
+    {# </div> #}
+    <section id="homepage">
+        <section id="scoring">
+            <div id="scoring-title">
+                <h3>Votre état</h3>
+                <div class="fa-wrapper">
+{#                <i class="fa-solid fa-brain fa-5x"></i>#}
+                <i class="far fa-user f fa-5x"></i>
+                    <i class="fas fa-user fill fa-5x" style=""></i>
+                </div>
+            </div>
+            <section id="scoring-body">
+                <div id="mental-scoring">
+                    <div id="mental-status">
+                        <h3>État mental</h3>
+                        <div id="mental-status-visual">
+                            <div class="back-status">
+                                <div id="mental-status-level"></div>
+                            </div>
+
+                        </div>
+                        <div id="mental-status-points">
+                            <p id="mental-status-amount"><span>{{ user.mentalStatus }}</span></p>
+                            <p id="mental-status-variation">(<span>{{ variations.mental >= 0 ? '+' ~ variations.mental : variations.mental }}</span>)</p>
+                        </div>
+                    </div>
+                    <div id="mental-gauge">
+                        <h3>Satisfaction mentale</h3>
+                        <div id="mental-gauge-visual">
+                            <div class="back-gauge">
+                                <div id="mental-gauge-level" class="gauge"></div>
+                            </div>
+                        </div>
+                        <div id="mental-gauge-points">
+                            <p id="mental-gauge-amount"><span>4</span></p>
+                            {#                            <p id="mental-gauge-variation">(<span></span>)</p> #}
+                        </div>
+                    </div>
+                </div>
+                <div id="physical-scoring">
+                    <div id="physical-status">
+                        <h3>État physique</h3>
+                        <div id="physical-status-visual">
+                            <div class="back-status">
+                                <div id="physical-status-level"></div>
+                            </div>
+
+                        </div>
+                        <div id="physical-status-points">
+                            <p id="physical-status-amount"><span>{{ user.physicalStatus }}</span></p>
+                            <p id="physical-status-variation">(<span id="physical-variation">{{ variations.physical >= 0 ? '+' ~ variations.physical : variations.physical }}</span>)</p>
+                        </div>
+                    </div>
+                    <div id="physical-gauge">
+                        <h3>Satisfaction physique</h3>
+                        <div id="physical-gauge-visual">
+                            <div class="back-gauge">
+                                <div id="physical-gauge-level" class="gauge"></div>
+                            </div>
+                        </div>
+                        <div id="physical-gauge-points">
+                            <p id="physical-gauge-amount"><span>3</span></p>
+                            {#                            <p id="physical-gauge-variation">(<span></span>)</p> #}
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+        <section id="achievements">
+            <div id="planning">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Accomplissement</th>
+                        <th>Points</th>
+                        <th>Validé ?</th>
+                        <th>Date effective</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for achievement in achievements %}
+                    <tr>
+                        <td>{{ achievement.category.name }} {{ achievement.description ? '(' ~ achievement.description ~ ')' }}</td>
+                        <td class="points"><span>{{ achievement.mentalPoints }}</span> / <span>{{ achievement.physicalPoints }}</span></td>
+                        <td><input type="checkbox" class="validation-checkbox" data-id="{{ achievement.id }}" {{ achievement.isEffective ? "checked" }}></td>
+                        <td><input type="date" class="validation-date" value="{{ "now"|date("Y-m-d") }}" data-id="{{ achievement.id }}" {{ achievement.isEffective ? "disabled" }}></td>
+                        <td><div class="delete-button">{#<button type="submit" data-id="{{ achievement.id }}" class="delete-achievement">Supprimer</button>#}
+                                {{ include('achievement/_delete_form.html.twig') }}
+                            </div></td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div id="create-achievement">
+                <h3>Ajouter un accomplissement</h3>
+                {{ include('achievement/_form.html.twig') }}
+            </div>
+        </section>
+    </section>
+{% endblock %}

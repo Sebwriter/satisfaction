@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Achievement index{% endblock %}
+
+{% block body %}
+    <h1>Achievement index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Description</th>
+                <th>MentalPoints</th>
+                <th>PhysicalPoints</th>
+                <th>EffectiveAt</th>
+                <th>CreatedAt</th>
+                <th>UpdatedAt</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for achievement in achievements %}
+            <tr>
+                <td>{{ achievement.id }}</td>
+                <td>{{ achievement.description }}</td>
+                <td>{{ achievement.mentalPoints }}</td>
+                <td>{{ achievement.physicalPoints }}</td>
+                <td>{{ achievement.effectiveAt ? achievement.effectiveAt|date('Y-m-d') : '' }}</td>
+                <td>{{ achievement.createdAt ? achievement.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ achievement.updatedAt ? achievement.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_achievement_show', {'id': achievement.id}) }}">show</a>
+                    <a href="{{ path('app_achievement_edit', {'id': achievement.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_achievement_new') }}">Create new</a>
+{% endblock %}

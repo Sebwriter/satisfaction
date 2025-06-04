@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit OverCategory{% endblock %}
+
+{% block body %}
+    <h1>Edit OverCategory</h1>
+
+    {{ include('over_category/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_over_category_index') }}">back to list</a>
+
+    {{ include('over_category/_delete_form.html.twig') }}
+{% endblock %}

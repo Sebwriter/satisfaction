@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New OverCategory{% endblock %}
+
+{% block body %}
+    <h1>Create new OverCategory</h1>
+
+    {{ include('over_category/_form.html.twig') }}
+
+    <a href="{{ path('app_over_category_index') }}">back to list</a>
+{% endblock %}
