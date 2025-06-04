@@ -1,0 +1,253 @@
+#homepage {
+  width: 100%;
+  height: 100%;
+  background: green;
+
+  #scoring {
+    background-color: blue;
+    #scoring-title{
+      display: flex;
+      justify-content: center;
+    }
+    #scoring-body {
+      .back-gauge {
+        border-radius: 50px;
+        .gauge {
+          border-radius: 0 0 50px 50px;
+        }
+      }
+      display: flex;
+      #mental-scoring {
+        width: 50%;
+        background-color: hotpink;
+        display: flex;
+        justify-content: space-evenly;
+        padding: 20px 0;
+
+        #mental-status {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          #mental-status-visual {
+            .back-status {
+              width: 100px;
+              height: 200px;
+              display: block;
+              background-color: black;
+              position: relative;
+            }
+
+            #mental-status-level {
+              transition: all 0.3s linear 0s;
+              background-color: green;
+              width: 100%;
+              height: 100%;
+              position: absolute;
+              left: 0;
+              bottom: 0;
+              max-height: 0;
+            }
+
+            //.back-status:hover #mental-status-level {
+            //  height: 80%;
+            //}
+          }
+          #mental-status-points {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: baseline;
+            #mental-status-amount {
+              font-size: 30px;
+            }
+            #mental-status-variation {
+              font-size: 25px;
+            }
+          }
+        }
+        #mental-gauge {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          #mental-gauge-visual {
+            .back-gauge {
+              width: 100px;
+              height: 200px;
+              display: block;
+              background-color: black;
+              position: relative;
+            }
+            #mental-gauge-level {
+              transition: all 0.3s linear 0s;
+              background-color: yellow;
+              width: 100%;
+              height: 100%;
+              position: absolute;
+              left: 0;
+              bottom: 0;
+              max-height: 0;
+            }
+
+            //.back-status:hover #mental-status-level {
+            //  height: 80%;
+            //}
+          }
+          #mental-gauge-points {
+            #mental-gauge-amount {
+              font-size: 30px;
+            }
+          }
+        }
+
+      }
+
+      #physical-scoring {
+        width: 50%;
+        background-color: saddlebrown;
+        display: flex;
+        justify-content: space-evenly;
+        align-content: center;
+        padding: 20px 0;
+
+        #physical-status {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          #physical-status-visual {
+            .back-status {
+              width: 100px;
+              height: 200px;
+              display: block;
+              background-color: black;
+              position: relative;
+            }
+
+            #physical-status-level {
+              transition: all 0.3s linear 0s;
+              background-color: green;
+              width: 100%;
+              height: 100%;
+              position: absolute;
+              left: 0;
+              bottom: 0;
+              max-height: 0;
+            }
+
+            //.back-status:hover #mental-status-level {
+            //  height: 80%;
+            //}
+          }
+          #physical-status-points {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: baseline;
+            #physical-status-amount {
+              font-size: 30px;
+            }
+            #physical-status-variation {
+              font-size: 25px;
+            }
+          }
+        }
+        #physical-gauge {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          #physical-gauge-visual {
+            .back-gauge {
+              width: 100px;
+              height: 200px;
+              display: block;
+              background-color: black;
+              position: relative;
+            }
+
+            #physical-gauge-level {
+              transition: all 0.3s linear 0s;
+              background-color: orange;
+              width: 100%;
+              height: 100%;
+              position: absolute;
+              left: 0;
+              bottom: 0;
+              max-height: 0;
+            }
+
+            //.back-status:hover #mental-status-level {
+            //  height: 80%;
+            //}
+          }
+          #physical-gauge-points {
+            #physical-gauge-amount {
+              font-size: 30px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  #achievements {
+    background: red;
+    #planning {
+      width: 100%;
+      background: green;
+      table {
+        width: 90%;
+        thead {
+
+        }
+        tbody {
+          tr {
+            text-align: center;
+          }
+        }
+      }
+    }
+
+    #create-achievement {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      form {
+        width: 90%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        #achievement {
+          display: flex;
+          justify-content: space-evenly;
+          width: 90%;
+
+          div {
+            text-align: center;
+            width: 12%;
+            display: flex;
+            //display: none;
+            flex-direction: column;
+          }
+          div.textarea {
+            width: 20%;
+            textarea {
+              max-width: 100%;
+            }
+          }
+          div#over-category {
+            text-align: center;
+            width: 12%;
+            display: flex;
+            flex-direction: column;
+          }
+
+        }
+      }
+    }
+  }
+}
+
+.back-gauge {
+  .gauge {}
+}
+
