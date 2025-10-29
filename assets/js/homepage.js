@@ -90,8 +90,11 @@
                 });
         });
 
+
         validationChechboxes.on("change", function () {
             let id = $(this).data("id");
+
+
             let validation = $(this).prop('checked');
             let dateInput = validationDates.filter(function () {
                 return $(this).data('id') === id;
@@ -111,7 +114,13 @@
             })
                 .then(r => r.json())
                 .then(r => {
-                    dateInput.prop('disabled', r);
+                    console.log(r, r.isEffective);
+                    changeVariations(r.variations);
+
+                    displayGauge()
+                    dateInput.prop('disabled', r.isEffective);
+
+
                 });
 
 
@@ -120,11 +129,26 @@
 
         function displayGauge() {
             mentalStatusLevel.css('max-height', mentalStatusAmount[0].textContent * 2);
-            mentalGaugeLevel.css('max-height', mentalGaugeAmount[0].textContent * 20);
             physicalStatusLevel.css('max-height', physicalStatusAmount[0].textContent * 2);
-            physicalGaugeLevel.css('max-height', physicalGaugeAmount[0].textContent * 20);
+            if (mentalGaugeAmount[0].textContent < 0) {
+                mentalGaugeLevel.css('max-height', 0);
+            } else {
+                mentalGaugeLevel.css('max-height', mentalGaugeAmount[0].textContent * 20);
+            }
+
+            if (physicalGaugeAmount[0].textContent < 0) {
+                physicalGaugeLevel.css('max-height', 0);
+            } else {
+                physicalGaugeLevel.css('max-height', physicalGaugeAmount[0].textContent * 20);
+            }
         }
 
+        function changeVariations(variations) {
+            mentalStatusVariation.text(manageSymbole(variations.mental));
+            mentalGaugeAmount.text(manageSymbole(variations.mentalGauge));
+            physicalStatusVariation.text(manageSymbole(variations.physical));
+            physicalGaugeAmount.text(manageSymbole(variations.physicalGauge));
+        }
 
         function populateSelect(select, data, placeholder) {
             select.empty();
@@ -132,6 +156,14 @@
             data.forEach(item => {
                 select.append($('<option>').val(item.id).text(item.name));
             });
+        }
+
+        function manageSymbole(int) {
+            if (int >= 0) {
+                return "+" + int;
+            } else {
+                return int;
+            }
         }
 
     }

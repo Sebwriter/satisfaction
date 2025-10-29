@@ -14,6 +14,7 @@ class GetCategoriesController extends AbstractController
     public function __invoke(int $id, CategoryRepository $repo): JsonResponse
     {
         $categories = $repo->findBy(['overCategory' => $id]);
+        $variations =
         $datas = array_map(fn($c) => [
             'id' => $c->getId(),
             'name' => $c->getName(),

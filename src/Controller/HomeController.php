@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Achievement;
 use App\Entity\User;
 use App\Form\AchievementType;
+use App\Service\ArchivingAchievementsService;
 use App\Service\GetVariationsService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -15,9 +16,11 @@ use Symfony\Component\Routing\Attribute\Route;
 final class HomeController extends AbstractController
 {
     #[Route('/', name: 'app_home')]
-    public function index(Request $request, EntityManagerInterface $entityManager, GetVariationsService $service): Response
+    public function index(Request $request, EntityManagerInterface $entityManager, GetVariationsService $service, ArchivingAchievementsService $s): Response
     {
 $user = $this->getUser();
+
+$s->archivingAchievements();
 
         $achievement = new Achievement();
         $form = $this->createForm(AchievementType::class, $achievement);
