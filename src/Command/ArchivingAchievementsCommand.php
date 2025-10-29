@@ -13,7 +13,7 @@ class ArchivingAchievementsCommand extends Command
     protected function configure() {
 
     }
-    public function execute(InputInterface $input, OutputInterface $output): int
+    public function execute(InputInterface $input, OutputInterface $output): null
     {
         $output->writeln([
             'Archiving Achievements',
